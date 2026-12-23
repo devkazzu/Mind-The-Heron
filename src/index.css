@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource/dela-gothic-one/latin-400.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-500.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-700.css";
+
+@theme {
+  --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Helvetica Neue", sans-serif;
+  --color-ink: #1b2a33;
+  --color-paper: #fbf3e2;
+  --color-vermilion: #c63420;
+  --color-ochre: #e6a52e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #8abaaa;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--color-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-ochre);
+  outline-offset: 3px;
+}
+
+.hud {
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0
+    max(0.75rem, env(safe-area-inset-left));
+}
+
+.combo-bar {
+  transform-origin: left;
+  animation: drain linear forwards;
+}
+
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.banner {
+  animation: banner 2.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes banner {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  14%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes banner {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    14%,
+    82% {
+      opacity: 1;
+    }
+  }
+}
