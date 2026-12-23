@@ -38,7 +38,7 @@ jobs:
         run: npx cap add android
 
       - name: Generate app icons
-        run: npx capacitor-assets generate --android
+        run: npx @capacitor/assets generate --android
 
       - name: Sync Android project
         run: npx cap sync android
